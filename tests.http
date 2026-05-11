@@ -1,0 +1,84 @@
+
+@host = http://localhost:8080
+
+### 1) Отправить отзыв (валидный)
+POST {{host}}/reviews
+Content-Type: application/json
+
+{
+  "movieId": 1,
+  "rating": 9,
+  "comment": "ПКПЬПЛПЛРДИАИОДИ"
+}
+
+### 2) Отправить еще отзывы, чтобы появились данные в отчетах
+POST {{host}}/reviews
+Content-Type: application/json
+
+{
+  "movieId": 1,
+  "rating": 8,
+  "comment": "Пересмотрел второй раз - все еще круто"
+}
+###
+POST {{host}}/reviews
+Content-Type: application/json
+
+{
+  "movieId": 2,
+  "rating": 10,
+  "comment": "Классика на все времена"
+}
+###
+POST {{host}}/reviews
+Content-Type: application/json
+
+{
+  "movieId": 3,
+  "rating": 7,
+  "comment": "Интересно, но местами затянуто"
+}
+
+### 3) Негативные кейсы на валидацию POST /reviews
+POST {{host}}/reviews
+Content-Type: application/json
+
+{
+  "movieId": 1,
+  "rating": 11,
+  "comment": "rating вне диапазона"
+}
+###
+POST {{host}}/reviews
+Content-Type: application/json
+{
+  "movieId": null,
+  "rating": 8,
+  "comment": "movieId обязателен"
+}
+###
+POST {{host}}/reviews
+Content-Type: application/json
+{
+  "rating": 8,
+  "comment": "movieId отсутствует"
+}
+
+### 4) Поиск отзывов по названию фильма
+GET {{host}}/search?title=Inception
+###
+GET {{host}}/search?title=inter
+###
+GET {{host}}/search?title=godfather
+### =========================
+### 5) Отчеты
+### =========================
+GET {{host}}/reports/top-rated
+###
+GET {{host}}/reports/review-count
+###
+GET {{host}}/reports/no-reviews
+### =========================
+### 6) Неверный тип отчета (должен быть 400)
+### =========================
+GET {{host}}/reports/unknown

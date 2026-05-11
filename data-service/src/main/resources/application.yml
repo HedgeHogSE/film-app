@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: data-service
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:postgres}:5432/${POSTGRES_DB:movie_reviews}
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+    consumer:
+      group-id: data-service-group
+      properties:
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: ru.ezhak.data_service.dto.ReviewEvent
+        spring.json.trusted.packages: ru.ezhak.data_service.dto
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+
+server:
+  port: 8081
